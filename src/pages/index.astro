@@ -5,9 +5,18 @@ import SectionHeader from "../components/SectionHeader.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import BlogRow from "../components/BlogRow.astro";
 
+const projectSummaries: Record<string, string> = {
+  "smb-platform": "Brings bookings, staff schedules, and customer records into one place.",
+  "iot-manager": "Lets teams monitor and control devices across multiple sites from one dashboard.",
+  "ai-agent-avatar-registry": "Lets AI agents register and publish avatars without manual setup.",
+};
+const homepageOrder = Object.keys(projectSummaries);
+const homepagePriority = (id: string) =>
+  homepageOrder.includes(id) ? homepageOrder.indexOf(id) : homepageOrder.length;
+
 const projects = (await getCollection("projects"))
   .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order)
+  .sort((a, b) => homepagePriority(a.id) - homepagePriority(b.id) || a.data.order - b.data.order)
   .slice(0, 3);
 
 const posts = (await getCollection("blog"))
@@ -39,44 +48,37 @@ const schema = [
 ];
 ---
 
-<BaseLayout schema={schema}>
+<BaseLayout
+  schema={schema}
+  description="Mihnea Catana helps businesses solve problems, save time, and improve how they work."
+>
   <!-- ================= HERO ================= -->
   <section class="hero container">
-    <div class="hero-meta label fade-up">
-      <span>AI Full-stack developer — Remote</span>
-      <!-- <span class="hero-meta-right">AI · Agents · MCP</span> -->
-    </div>
-
     <h1 class="h-display h1 hero-title">
-      <span class="reveal"
-        ><span class="reveal-inner" style="--d: 0">I build value,</span></span
-      >
-      <span class="reveal"
-        ><span class="reveal-inner" style="--d: 1"
-          >not just <em class="accent-word">software.</em></span
-        ></span
-      >
+      <span>I solve</span>
+      <span><em class="accent-word">business problems.</em></span>
     </h1>
 
     <div class="hero-foot">
-      <p class="lede fade-up" style="--d: 2">
-        I'm <strong>Mihnea Catana</strong> — software developer, with experience at
-        multiple Fortune 500 companies, where I've helped ship valuable solutions
-        by integrating modern architecture principles, optimizing performance for
-        scalability, and introducing AI across multiple areas.
-      </p>
-      <div class="hero-cta fade-up" style="--d: 3">
-        <a class="btn btn--solid magnetic" href="/work" onclick="window.posthog?.capture('cta_clicked', { label: 'Selected work', destination: '/work' })">Selected work</a>
-        <a class="btn magnetic" href="/about" onclick="window.posthog?.capture('cta_clicked', { label: 'About me', destination: '/about' })">About me</a>
+      <div class="hero-intro">
+        <p class="hero-role">AI Full-stack developer · Remote</p>
+        <p class="lede">
+          Hi, <strong>Mihnea Catana</strong> here. I automate repetitive tasks and
+          connect the tools teams already use.
+        </p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn--solid" href="#contact" onclick="window.posthog?.capture('cta_clicked', { label: 'Get in touch', destination: '#contact' })">Get in touch</a>
+        <a class="btn magnetic" href="/work" onclick="window.posthog?.capture('cta_clicked', { label: 'View projects', destination: '/work' })">View projects</a>
       </div>
     </div>
   </section>
 
-  <!-- ================= SELECTED WORK ================= -->
+  <!-- ================= FEATURED PROJECTS ================= -->
   <section class="section container" id="work">
-    <SectionHeader index="01" label="Selected work" />
+    <SectionHeader index="01" label="Featured projects" />
     <div class="work-list">
-      {projects.map((p, i) => <ProjectRow project={p} index={i} />)}
+      {projects.map((p, i) => <ProjectRow project={p} index={i} summary={projectSummaries[p.id]} />)}
     </div>
     <p class="all-link fade-up">
       <a class="u-link label-link" href="/work">All projects →</a>
@@ -93,60 +95,76 @@ const schema = [
       <a class="u-link label-link" href="/blog">All posts →</a>
     </p>
   </section>
-
-  <!-- ================= ABOUT TEASER ================= -->
-  <section class="section container hairline-top">
-    <SectionHeader index="03" label="About" />
-    <div class="teaser fade-up">
-      <img
-        src="/images/portrait.jpg"
-        alt="Portrait of Mihnea Catana"
-        width="240"
-        height="320"
-      />
-      <div class="teaser-copy">
-        <p class="lede">
-          From Adobe to IBM to Lenovo, I've spent my career turning AI from
-          demos into tools people rely on daily — and I care about results that
-          can be measured: 65% less time lost to repetitive workflows, 200%
-          better scalability, monitoring that finally stays quiet.
-        </p>
-        <a class="u-link label-link" href="/about">More about me →</a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: clamp(3rem, 10vh, 7rem) clamp(3.5rem, 9vh, 6rem);
+    padding-block: clamp(2.75rem, 7vh, 5rem) clamp(1.5rem, 4vh, 3rem);
   }
 
-  .hero-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  .hero-role {
+    margin-bottom: 0.65rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
   }
 
   .hero-title {
     max-width: 14em;
   }
 
+  .hero-title > span {
+    display: block;
+  }
+
   .hero-foot {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 2.5rem;
+    gap: 1.5rem 2.5rem;
     flex-wrap: wrap;
-    margin-top: clamp(2.5rem, 6vh, 4.5rem);
+    margin-top: clamp(1.5rem, 4vh, 3rem);
   }
 
   .hero-cta {
     display: flex;
     gap: 0.9rem;
     flex-wrap: wrap;
+  }
+
+  #work {
+    padding-top: clamp(2.25rem, 5vh, 4rem);
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-block: 1.75rem 1rem;
+    }
+
+    .hero-foot {
+      margin-top: 1.25rem;
+    }
+
+    .hero-cta {
+      gap: 0.625rem;
+    }
+
+    .hero-cta .btn {
+      min-height: 44px;
+      justify-content: center;
+      padding-inline: 1rem;
+    }
+
+    #work {
+      padding-top: 1.75rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero-cta {
+      display: grid;
+      width: 100%;
+    }
   }
 
   .all-link {
@@ -164,34 +182,5 @@ const schema = [
 
   .label-link:hover {
     color: var(--ink);
-  }
-
-  .teaser {
-    display: grid;
-    grid-template-columns: minmax(200px, 300px) 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-
-  .teaser img {
-    width: 100%;
-    border-radius: 6px;
-  }
-
-  .teaser-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 1.6rem;
-    max-width: 34em;
-  }
-
-  @media (max-width: 720px) {
-    .teaser {
-      grid-template-columns: 1fr;
-    }
-
-    .teaser img {
-      max-width: 320px;
-    }
   }
 </style>

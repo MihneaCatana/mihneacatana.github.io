@@ -31,7 +31,7 @@ const { Content } = await render(project);
   }, { once: true });
 </script>
   <article class="case container">
-    <a class="u-link back-link label-link" href="/work">← All work</a>
+    <a class="u-link back-link label-link" href="/work">← All projects</a>
 
     <header class="case-head">
       <h1 class="h-display h2 reveal">
@@ -69,7 +69,7 @@ const { Content } = await render(project);
       <Content />
     </div>
 
-    <nav class="case-next hairline-top" aria-label="More work">
+    <nav class="case-next hairline-top" aria-label="More projects">
       <p class="label">Next project</p>
       <a class="h-display h3 next-link" href={`/work/${next.id}/`}
         onclick={`window.posthog?.capture('next_project_clicked', { from_project: '${title}', to_project: '${next.data.title}' })`}>

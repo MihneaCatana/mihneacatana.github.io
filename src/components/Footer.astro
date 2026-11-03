@@ -8,15 +8,19 @@ const email = 'mihneacatana@gmail.com';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer hairline-top">
+<footer id="contact" class="footer hairline-top">
   <div class="container">
     <p class="label">Get in touch</p>
     <a class="giant-link magnetic" href={`mailto:${email}`} onclick="window.posthog?.capture('contact_email_clicked')">
       Let's <em>talk.</em>
     </a>
-    <button class="copy-email" type="button" data-copy={email} title="Copy email address">
-      Copy email
-    </button>
+    <p class="contact-intro lede">
+      Tell me what’s slowing your business down.
+    </p>
+    <div class="email-actions">
+      <a class="email-address" href={`mailto:${email}`} onclick="window.posthog?.capture('contact_email_clicked')">{email}</a>
+      <button class="btn" type="button" data-copy={email}>Copy email</button>
+    </div>
 
     <ul class="socials">
       {
@@ -49,6 +53,7 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
+    background: var(--paper-deep);
     padding-block: clamp(3.5rem, 9vh, 6.5rem) 2rem;
     margin-top: var(--section-pad);
   }
@@ -57,26 +62,23 @@ const year = new Date().getFullYear();
     margin-top: 1.2rem;
   }
 
-  .copy-email {
-    display: inline-block;
-    margin-top: 1.4rem;
-    background: none;
-    border: none;
-    border-bottom: 1px solid var(--line);
-    padding: 0 0 3px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: color 0.25s ease, border-color 0.25s ease;
+  .contact-intro {
+    margin-top: 0.75rem;
   }
 
-  .copy-email:hover {
-    color: var(--accent-deep);
-    border-color: var(--accent-deep);
+  .email-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .email-address {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
   }
 
   .socials {

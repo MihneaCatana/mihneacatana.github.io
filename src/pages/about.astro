@@ -60,11 +60,9 @@ const certs = [
           breaks and how AI actually fits into it.
         </p>
         <p>
-          My favorite work is the kind that sounds boring and isn't: an
-          Atlassian AI extension with skills, agents, hooks and MCP servers that
-          cut time lost across the department by 65%; vault-based credential
-          management; tracking down CPU spikes in Grafana until the logs went
-          90% quieter. I care about outcomes I can measure.
+          I’ve automated routine marketing tasks with Microsoft Power Automate
+          and built a tool that turns Jira tickets and Confluence docs into
+          draft test cases, giving teams a starting point for testing.
         </p>
         <p>
           Away from the keyboard I mentor colleagues, interview candidates,
@@ -75,6 +73,11 @@ const certs = [
         </p>
 
         <h2>The story so far</h2>
+        <div class="career-logos" aria-hidden="true">
+          <img src="/images/career/adobe.svg" alt="" width="28" height="28" />
+          <img src="/images/career/ibm.svg" alt="" width="68" height="28" />
+          <img src="/images/career/lenovo.svg" alt="" width="84" height="28" />
+        </div>
         <ul class="timeline">
           {
             timeline.map((t) => (
@@ -102,6 +105,17 @@ const certs = [
 </BaseLayout>
 
 <style>
+  .career-logos {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 4vw, 1.75rem);
+  }
+
+  .career-logos img {
+    object-fit: cover;
+    opacity: 0.7;
+  }
+
   .page-title {
     margin-bottom: clamp(2.2rem, 6vh, 3.8rem);
   }
