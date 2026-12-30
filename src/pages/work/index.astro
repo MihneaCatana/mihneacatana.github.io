@@ -7,10 +7,10 @@ import ProjectRow from '../../components/ProjectRow.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Projects — Mihnea Catana" description="Projects by Mihnea Catana: AI agents, enterprise AI tooling, and IoT systems.">
+<BaseLayout title="Work — Mihnea Catana" description="Selected work by Mihnea Catana: AI agents, enterprise AI tooling, and IoT systems.">
   <section class="section container">
     <h1 class="h-display h2 reveal page-title">
-      <span class="reveal-inner"><em class="accent-word">Projects.</em></span>
+      <span class="reveal-inner">Selected <em class="accent-word">work.</em></span>
     </h1>
     <p class="lede fade-up" style="--d: 1">
       A few things I've built that taught me something — from agent infrastructure to multi-tenant SaaS and IoT

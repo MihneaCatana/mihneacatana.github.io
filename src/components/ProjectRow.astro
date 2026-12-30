@@ -4,30 +4,18 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   project: CollectionEntry<'projects'>;
   index: number;
-  summary?: string;
 }
 
-const { project, index, summary } = Astro.props;
+const { project, index } = Astro.props;
 const { title, year, stack, image } = project.data;
 ---
 
 <a class="work-row fade-up" href={`/work/${project.id}/`} data-preview={image} style={`--d:${(index % 3) + 1}`}>
   <span class="idx">{String(index + 1).padStart(2, '0')}</span>
-  <span class="row-copy">
-    <span class="title">{title}</span>
-    {summary && <span class="small">{summary}</span>}
-  </span>
+  <span class="title">{title}</span>
   <span class="row-meta">
     <span class="meta-stack">{stack.slice(0, 2).join(' · ')}</span>
     <span>{year}</span>
     <span class="arrow" aria-hidden="true">→</span>
   </span>
 </a>
-
-<style>
-  .row-copy {
-    display: grid;
-    gap: 0.35rem;
-    min-width: 0;
-  }
-</style>

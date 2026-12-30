@@ -502,36 +502,17 @@ a {
 /* ---------- responsive ---------- */
 @media (max-width: 640px) {
   .work-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    padding-inline-end: 2rem;
-  }
-
-  .work-row .idx {
-    display: none;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.9rem;
   }
 
   .work-row .row-meta {
-    flex-wrap: wrap;
+    grid-column: 2;
     justify-content: flex-start;
-    gap: 0.35rem 0.85rem;
   }
 
   .work-row .arrow {
-    position: absolute;
-    inset-inline-end: 0.125rem;
-    inset-block-start: 50%;
-    opacity: 1;
-    transform: translateY(-50%);
-  }
-
-  .work-row:hover .arrow {
-    transform: translateY(-50%);
-  }
-
-  .prose--drop > p:first-of-type::first-letter {
-    font-size: 2.25em;
-    padding-inline-end: 0.1em;
+    display: none;
   }
 }
 

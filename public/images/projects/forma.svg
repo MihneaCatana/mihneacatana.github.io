@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#f1f3ef"/>
+  <rect x="28" y="28" width="1144" height="694" fill="none" stroke="#15201a" stroke-opacity=".2"/>
+  <g fill="none" stroke="#14513b" stroke-width="6" stroke-linejoin="round">
+    <path d="M110 160h340v270H110zM300 160v270M110 300h190M300 270h150"/>
+    <path d="M450 205h75v270H185v-45" stroke-opacity=".35"/>
+    <rect x="140" y="190" width="110" height="65" rx="8" stroke-width="3"/>
+    <rect x="330" y="310" width="80" height="80" rx="4" stroke-width="3"/>
+    <circle cx="375" cy="215" r="24" stroke-width="3"/>
+  </g>
+  <text x="1090" y="560" text-anchor="end" font-family="Questrial, 'Century Gothic', sans-serif" font-size="420" fill="#15201a">F</text>
+  <text x="90" y="640" font-family="'IBM Plex Mono', Consolas, monospace" font-size="22" letter-spacing="5" fill="#15201a">FORMA</text>
+  <text x="90" y="676" font-family="'IBM Plex Mono', Consolas, monospace" font-size="17" letter-spacing="4" fill="#5f6b62">2D PLANNING / 3D EXPLORATION</text>
+</svg>
